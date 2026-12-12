@@ -3,7 +3,7 @@
 }
 :root {
   color-scheme: dark;
-  --mint: #5bf2cc;
+  --gold: #ffcf40;
   --muted: #9ba9bf;
   --edge: #252e3d;
   --panel: #121924;
@@ -81,7 +81,7 @@ button {
 button:hover,
 a:hover,
 #network:hover {
-  color: var(--mint);
+  color: var(--gold);
 }
 button:hover {
   background: #ffffff09;
@@ -110,7 +110,7 @@ footer,
 .quote b,
 a,
 #toast {
-  color: var(--mint);
+  color: var(--gold);
 }
 .quote {
   font-size: 14px;
@@ -134,8 +134,8 @@ h1 {
   color: var(--muted);
 }
 #save[aria-pressed="true"] svg {
-  fill: #ffce65;
-  color: #ffce65;
+  fill: var(--gold);
+  color: var(--gold);
 }
 .tools svg {
   width: 21px;
@@ -157,12 +157,12 @@ input {
   color: white;
 }
 form:focus-within {
-  border-color: var(--mint);
+  border-color: var(--gold);
 }
 form button,
 form button:hover {
-  background: var(--mint);
-  color: #071a18;
+  background: var(--gold);
+  color: #211907;
   min-height: 36px;
   border-radius: 8px;
 }
@@ -175,7 +175,7 @@ form button:hover {
 }
 #metrics {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 article,
@@ -187,27 +187,6 @@ dialog {
   padding: 24px;
   position: relative;
   overflow: hidden;
-}
-article:first-child {
-  grid-column: 1/-1;
-  padding: 30px 34px;
-  background:
-    radial-gradient(ellipse at 82% 77%, #12504a88, transparent 53%),
-    linear-gradient(105deg, #122133, #0d222c);
-  border-color: #24404b;
-}
-.wave {
-  position: absolute;
-  right: 0;
-  top: 0;
-  width: 72%;
-  height: 100%;
-  stroke-width: 1;
-  stroke: none;
-  pointer-events: none;
-}
-article > div {
-  position: relative;
 }
 .label {
   font-weight: 500;
@@ -221,21 +200,15 @@ article > div {
   height: 34px;
   border-radius: 11px;
 }
-.current_hold,
-.available {
-  --accent: var(--mint);
-}
-.next_reward {
-  --accent: #b59aff;
-}
-.claimed {
-  --accent: #75baff;
+article {
+  --accent: var(--gold);
+  padding: 18px;
 }
 .amount {
-  font-size: clamp(24px, 2.45vw, 33px);
+  font-size: clamp(22px, 2.15vw, 28px);
   font-weight: 600;
   letter-spacing: -1px;
-  margin: 19px 0 5px;
+  margin: 12px 0 4px;
   overflow-wrap: anywhere;
 }
 em {
@@ -244,22 +217,12 @@ em {
   color: #a6b5cc;
   letter-spacing: 0;
 }
-article:first-child .amount {
-  font-size: clamp(36px, 4vw, 56px);
-  letter-spacing: -2px;
-  margin: 13px 0 4px;
-}
-article:first-child em {
-  font-size: 0.45em;
-}
 .usd {
   font-size: 14px;
 }
-article:first-child .usd {
-  font-size: 17px;
-}
+
 .note {
-  margin-top: 18px;
+  margin-top: 12px;
   font-size: 13px;
   gap: 12px;
   flex-wrap: wrap;
@@ -270,8 +233,8 @@ article:first-child .usd {
   font-size: inherit;
 }
 .badge {
-  background: #17423f;
-  color: var(--mint);
+  background: #3c321c;
+  color: var(--gold);
   border-radius: 7px;
   font-weight: 600;
   padding: 5px 10px;
@@ -324,8 +287,8 @@ h2 {
   border-radius: 8px;
 }
 #range [aria-pressed="true"] {
-  background: #1d3e3c;
-  color: var(--mint);
+  background: #3c321c;
+  color: var(--gold);
 }
 #bars {
   display: flex;
@@ -344,7 +307,7 @@ h2 {
   min-width: 0;
 }
 #bars i {
-  background: linear-gradient(#57e4c6, #20545a);
+  background: linear-gradient(#ffda62, #906212);
   width: 75%;
   max-width: 110px;
   border-radius: 6px 6px 0 0;
@@ -394,17 +357,19 @@ dialog::backdrop {
   bottom: 25px;
   left: 50%;
   transform: translateX(-50%);
-  background: #1b3136;
-  border: 1px solid #36635e;
+  background: #342c19;
+  border: 1px solid #806a31;
   padding: 13px 18px;
   border-radius: 12px;
   width: max-content;
   max-width: 95%;
 }
-@media (max-width: 950px) {
-  article {
-    padding: 18px;
+@media (max-width: 1030px) {
+  #metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+@media (max-width: 950px) {
   #bars b {
     font-size: 10px;
   }
@@ -457,25 +422,7 @@ dialog::backdrop {
     flex: 1;
   }
   #metrics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-  }
-  article:first-child {
-    padding: 22px;
-  }
-  .wave {
-    width: 65%;
-    opacity: 0.7;
-    right: -12%;
-  }
-  article:nth-child(2) {
-    grid-column: 1/-1;
-  }
-  article:nth-child(2) .amount {
-    font-size: 28px;
-  }
-  article:nth-child(2) .note {
-    margin-top: 10px;
   }
   article,
   #projection {
@@ -550,16 +497,17 @@ dialog::backdrop {
     gap: 6px;
     min-height: 30px;
   }
-  article:nth-child(n + 3) {
+
+  article {
     padding: 14px 12px;
   }
-  article:nth-child(n + 3) .label {
+  article .label {
     font-size: 12px;
   }
-  article:nth-child(n + 3) .amount {
+  article .amount {
     font-size: 20px;
   }
-  article:nth-child(n + 3) em {
+  article em {
     display: block;
     margin-top: 2px;
   }
@@ -634,7 +582,7 @@ dialog::backdrop {
 #history summary:after {
   content: "+";
   margin-left: auto;
-  color: var(--mint);
+  color: var(--gold);
   font-size: 22px;
 }
 #history[open] summary:after {
@@ -661,8 +609,8 @@ dialog::backdrop {
   flex: 1;
 }
 .ranges [aria-pressed="true"] {
-  background: #1d3e3c;
-  color: var(--mint);
+  background: #3c321c;
+  color: var(--gold);
 }
 .axis strong {
   font-size: 15px;
@@ -670,15 +618,15 @@ dialog::backdrop {
   letter-spacing: 0;
 }
 .trend {
-  --line: var(--mint);
+  --line: var(--gold);
   padding: 16px 0;
   border-bottom: 1px solid var(--edge);
 }
 .trend:nth-child(3) {
-  --line: #75baff;
+  --line: #e5eaf3;
 }
 .trend:nth-child(4) {
-  --line: #b59aff;
+  --line: #ffab65;
 }
 .trend b {
   color: var(--line);
@@ -712,14 +660,14 @@ dialog::backdrop {
   width: 100%;
   margin: 8px 0;
   height: 34px;
-  accent-color: var(--mint);
+  accent-color: var(--gold);
   cursor: ew-resize;
 }
 #plots input:focus-visible {
-  outline: 2px solid var(--mint);
+  outline: 2px solid var(--gold);
 }
 #retry {
-  color: var(--mint);
+  color: var(--gold);
 }
 @media (max-width: 600px) {
   #history summary {
@@ -741,4 +689,24 @@ dialog::backdrop {
   .trace svg {
     height: 90px;
   }
+}
+#saved-souls:not(:empty) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: -6px 0 18px;
+}
+#saved-souls button {
+  min-height: 36px;
+  padding: 6px 13px;
+  background: var(--panel);
+  color: #c2d0e5;
+  border: 1px solid var(--edge);
+  overflow-wrap: anywhere;
+}
+#saved-souls button:hover,
+#saved-souls [aria-current="true"] {
+  border-color: #957529;
+  color: var(--gold);
+  background: #352c19;
 }

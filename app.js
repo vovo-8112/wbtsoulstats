@@ -37,6 +37,7 @@ const get = (k) => {
 function save(k, v) {
   try {
     localStorage.setItem(k, v);
+    return true;
   } catch {
     toast("Storage unavailable");
   }
@@ -50,7 +51,28 @@ function list(k) {
 }
 const watchKey = "watchlist_soul_ids",
   orderKey = "tile_order";
-let watch = [...new Set(list(watchKey).filter(valid))];
+function savedSouls() {
+  const ids = list(watchKey)
+    .map((value) => String(value).trim().replace(/^#?0*/, ""))
+    .filter(valid);
+  return [...new Set(ids)];
+}
+let watch = savedSouls();
+const shortcuts = document.createElement("nav");
+shortcuts.id = "saved-souls";
+shortcuts.setAttribute("aria-label", "Watchlist");
+$("notice").before(shortcuts);
+shortcuts.onclick = (e) => {
+  const value = e.target.closest("button")?.dataset.soul;
+  if (value && value !== id) load(value);
+};
+window.addEventListener("storage", (e) => {
+  if (e.key !== watchKey && e.key !== null) return;
+  watch = savedSouls();
+  star();
+  if (modal.open && $("title").textContent === "Watchlist") manage(false);
+});
+
 let order = [
   ...new Set([
     ...list(orderKey).filter((k) => Object.hasOwn(titles, k)),
@@ -75,15 +97,6 @@ function toast(message) {
   clearTimeout(timeout);
   timeout = setTimeout(() => ($("toast").textContent = ""), 2300);
 }
-function wave() {
-  let lines = "";
-  for (let i = 0; i < 56; i++) {
-    const t = i / 55;
-    lines += `<path opacity="${0.18 + 0.65 * Math.sin(t * 3.14)}" d="M0 ${145 + t * 90} C190 ${250 - t * 200} 205 ${-145 + t * 610} 428 ${110 + t * 45} S655 ${33 + t * 350} 780 ${23 + t * 175}"/>`;
-  }
-  return `<svg class="wave" viewBox="0 0 780 225" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="a"><stop stop-color="#4cddfc" stop-opacity="0"/><stop offset=".42" stop-color="#48baff"/><stop offset=".72" stop-color="#64ffca"/><stop offset="1" stop-color="#00dbc8"/></linearGradient></defs><g stroke="url(#a)">${lines}</g></svg>`;
-}
-const art = wave();
 function countdown() {
   const el = $("timer");
   if (!el || !data?.end) return;
@@ -145,9 +158,9 @@ function render() {
         : "All-time rewards",
   };
   $("metrics").innerHTML = order
-    .map((k, i) => {
+    .map((k) => {
       const value = data?.[k];
-      return `<article class="${k}">${i ? "" : art}<div class="label row">${icon(k)}${titles[k]}</div>
+      return `<article class="${k}"><div class="label row">${icon(k)}${titles[k]}</div>
  <div class="amount" title="${value ?? "—"} WBT">${fmt(value, value > 0 && value < 1 ? 6 : 2)} <em>WBT</em></div>
  <div class="usd">${value != null && price ? "≈ " + fmt(value * price) + " USDT" : "— USDT"}</div>
  <div class="note row">${k === "claimed" && data && !data.pending && value == null ? `<a href="${$("explorer").href}?tab=events" target="_blank" rel="noopener">See explorer ↗</a>` : data ? notes[k] : ""}</div>
@@ -191,6 +204,14 @@ async function api(path) {
   return {};
 }
 function star() {
+  shortcuts.innerHTML = watch
+    .map(
+      (v) =>
+        `<button data-soul="${v}" aria-current="${v === id}">#${v}</button>`,
+    )
+    .join("");
+  $("watch").setAttribute("aria-label", "Watchlist (" + watch.length + ")");
+
   $("save").setAttribute("aria-pressed", watch.includes(id));
   $("save").title = watch.includes(id)
     ? "Remove from watchlist"
@@ -297,8 +318,11 @@ $("share").onclick = async () => {
   }
 };
 $("save").onclick = () => {
-  watch = watch.includes(id) ? watch.filter((v) => v !== id) : [...watch, id];
-  save(watchKey, JSON.stringify(watch));
+  const next = watch.includes(id)
+    ? watch.filter((v) => v !== id)
+    : [id, ...watch];
+  if (!save(watchKey, JSON.stringify(next))) return;
+  watch = next;
   star();
   toast(watch.includes(id) ? "Added to watchlist" : "Removed from watchlist");
 };
@@ -318,7 +342,8 @@ function manage(tiles) {
         (v, i) =>
           `<div class="row">${tiles ? titles[v] : `<button data-action="open">Soul #${v}</button>`}<span class="spacer"></span><button data-action="up" title="Move up" ${i ? "" : "disabled"}>↑</button><button data-action="down" title="Move down" ${i === entries.length - 1 ? "disabled" : ""}>↓</button>${tiles ? "" : '<button data-action="remove" title="Remove">×</button>'}</div>`,
       )
-      .join("") || "<p>Use the star next to a Soul ID to save it here.</p>",
+      .join("") ||
+      "<p>Use the star next to a Soul ID to save it here. Your list is stored in this browser for this site only.</p>",
   );
   Array.from($("content").children).forEach(
     (row, i) =>
