@@ -351,6 +351,7 @@ h2 {
   flex-shrink: 0;
 }
 #bars b {
+  flex-shrink: 0;
   font-size: 12px;
   font-weight: 500;
   margin-bottom: 7px;
@@ -587,6 +588,7 @@ dialog::backdrop {
   margin: 32px 0;
 }
 #bars b {
+  flex-shrink: 0;
   max-width: 100%;
   overflow: hidden;
   text-overflow: ellipsis;
