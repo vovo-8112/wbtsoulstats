@@ -606,3 +606,139 @@ dialog::backdrop {
     max-width: 215%;
   }
 }
+#history {
+  margin-bottom: 16px;
+  border-radius: 18px;
+  background: var(--panel);
+  border: 1px solid var(--edge);
+}
+#history summary {
+  display: flex;
+  align-items: center;
+  padding: 20px 24px;
+  cursor: pointer;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.4px;
+  gap: 14px;
+}
+#history summary::-webkit-details-marker {
+  display: none;
+}
+#history summary span {
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+#history summary:after {
+  content: "+";
+  margin-left: auto;
+  color: var(--mint);
+  font-size: 22px;
+}
+#history[open] summary:after {
+  content: "−";
+}
+#history-body {
+  padding: 0 24px 20px;
+  color: var(--muted);
+}
+.ranges,
+.axis {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ranges {
+  background: #090f18;
+  padding: 4px;
+  border-radius: 12px;
+  max-width: 430px;
+  margin: 0 auto 20px;
+}
+.ranges button {
+  flex: 1;
+}
+.ranges [aria-pressed="true"] {
+  background: #1d3e3c;
+  color: var(--mint);
+}
+.axis strong {
+  font-size: 15px;
+  color: white;
+  letter-spacing: 0;
+}
+.trend {
+  --line: var(--mint);
+  padding: 16px 0;
+  border-bottom: 1px solid var(--edge);
+}
+.trend:nth-child(3) {
+  --line: #75baff;
+}
+.trend:nth-child(4) {
+  --line: #b59aff;
+}
+.trend b {
+  color: var(--line);
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.trace {
+  position: relative;
+  cursor: crosshair;
+  touch-action: pan-y;
+  margin: 10px 0;
+  background: repeating-linear-gradient(transparent 0 29px, #273141 29px 30px);
+}
+.trace svg {
+  display: block;
+  width: 100%;
+  height: 120px;
+  stroke: var(--line);
+  stroke-width: 2.2;
+  overflow: visible;
+}
+.trace i {
+  position: absolute;
+  left: var(--cursor);
+  top: 0;
+  bottom: 0;
+  border-left: 1px dashed #c2d6e4aa;
+}
+#plots input {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  height: 34px;
+  accent-color: var(--mint);
+  cursor: ew-resize;
+}
+#plots input:focus-visible {
+  outline: 2px solid var(--mint);
+}
+#retry {
+  color: var(--mint);
+}
+@media (max-width: 600px) {
+  #history summary {
+    padding: 16px;
+    gap: 10px;
+  }
+  #history-body {
+    padding: 0 16px 12px;
+  }
+  #history summary span,
+  .axis small {
+    font-size: 11px;
+  }
+  .axis strong,
+  .trend,
+  .trend b {
+    font-size: 13px;
+  }
+  .trace svg {
+    height: 90px;
+  }
+}
