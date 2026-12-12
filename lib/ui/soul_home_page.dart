@@ -36,6 +36,7 @@ class _SoulHomePageState extends State<SoulHomePage> {
   Map<String, dynamic>? soulData;
   Map<String, String>? futureRewards;
   bool loading = false;
+  double? _wbtPrice;
   final SoulService _soulService = SoulService();
   Timer? _countdownTimer;
   Duration? _timeLeft;
@@ -99,10 +100,9 @@ class _SoulHomePageState extends State<SoulHomePage> {
   }
 
   Future<double?> _fetchClaimedTotal(String soulId) async {
-    final base = kIsWeb ? Uri.base : Uri.https('wbtsoulstats.pages.dev');
-    final uri = base
-        .resolve('/api/soul-claimed')
-        .replace(queryParameters: {'soulId': BigInt.parse(soulId).toString()});
+    final uri = Uri.https('wbtsoulstats.pages.dev', '/api/soul-claimed', {
+      'soulId': BigInt.parse(soulId).toString(),
+    });
     try {
       final response = await http.get(uri).timeout(const Duration(seconds: 9));
       if (response.statusCode != 200) return null;
@@ -413,7 +413,12 @@ class _SoulHomePageState extends State<SoulHomePage> {
         titleSpacing: 16,
         title: Align(
           alignment: Alignment.centerRight,
-          child: SoulTopBar(soulId: _loadedSoulId),
+          child: SoulTopBar(
+            soulId: _loadedSoulId,
+            onPriceLoaded: (price) {
+              if (mounted) setState(() => _wbtPrice = price);
+            },
+          ),
         ),
       ),
       body: SafeArea(
@@ -676,6 +681,7 @@ class _SoulHomePageState extends State<SoulHomePage> {
                           child: Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 16),
                             child: SoulCardsList(
+                              wbtPrice: _wbtPrice,
                               soulData: soulData!,
                               futureRewards: futureRewards,
                               timeLeft: _timeLeft,

@@ -2,7 +2,7 @@ export async function onRequestGet({ request }) {
   const soulId = new URL(request.url).searchParams.get('soulId');
   if (!soulId || !/^[1-9][0-9]{0,77}$/.test(soulId) ||
       BigInt(soulId) >= (1n << 256n)) {
-    return Response.json({ error: 'Invalid Soul ID' }, { status: 400 });
+    return Response.json({ error: 'Invalid Soul ID' }, { status: 400, headers: { 'Access-Control-Allow-Origin': '*' } });
   }
 
   try {
@@ -21,9 +21,9 @@ export async function onRequestGet({ request }) {
     if (!Number.isFinite(claimed)) throw new Error('Claimed total unavailable');
 
     return Response.json({ claimed }, {
-      headers: { 'Cache-Control': 'public, max-age=60' },
+      headers: { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=60' },
     });
   } catch {
-    return Response.json({ error: 'Claimed total unavailable' }, { status: 502 });
+    return Response.json({ error: 'Claimed total unavailable' }, { status: 502, headers: { 'Access-Control-Allow-Origin': '*' } });
   }
 }
