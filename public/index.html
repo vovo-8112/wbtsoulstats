@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090c12" />
+    <title>WB Soul Stats</title>
+    <link rel="icon" href="./logo.svg" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap row">
+        <strong class="row"
+          ><img width="32" src="./logo.svg" alt="" />WB Soul Stats</strong
+        >
+        <button id="network" data-icon="pulse">Whitechain</button>
+        <span class="spacer"></span
+        ><span class="quote">WBT<span>/USDT</span> <b id="price">—</b></span>
+        <button id="watch" data-icon="star">Watchlist</button>
+      </div>
+    </header>
+    <main class="wrap">
+      <div class="tools row">
+        <h1 id="name">WB Soul</h1>
+        <button id="save" data-icon="star" title="Add to watchlist"></button
+        ><button id="share" data-icon="link" title="Copy link"></button>
+        <form class="row" id="search">
+          <span data-icon="search"></span
+          ><input
+            id="query"
+            placeholder="Search Soul ID"
+            aria-label="Soul ID"
+            inputmode="numeric"
+            required
+            maxlength="78"
+          /><button title="Search" data-icon="arrow"></button>
+        </form>
+      </div>
+      <p id="notice" role="status"></p>
+      <section id="metrics" aria-label="Soul statistics"></section>
+      <div class="row meta">
+        <button id="refresh" data-icon="refresh">Refresh</button
+        ><span id="time"></span><span class="spacer"></span
+        ><button id="layout" data-icon="layout">Customize</button>
+      </div>
+      <section id="projection">
+        <div class="row">
+          <h2>Reward forecast</h2>
+          <span class="spacer"></span>
+          <div id="range" class="row">
+            <button>3M</button><button>6M</button><button>12M</button>
+          </div>
+        </div>
+        <div id="bars"></div>
+        <small
+          >Estimated WBT earned with rewards reinvested every 30 days. Assumes
+          the current rate stays constant.</small
+        >
+      </section>
+      <footer class="row">
+        <a id="explorer" target="_blank" rel="noopener" data-icon="external"
+          >Whitechain Explorer</a
+        ><span class="spacer"></span
+        ><a id="claim" target="_blank" rel="noopener" data-icon="external"
+          >Claim rewards</a
+        >
+      </footer>
+    </main>
+    <dialog>
+      <div class="row">
+        <h2 id="title"></h2>
+        <span class="spacer"></span
+        ><button id="close" data-icon="close" title="Close"></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <div id="toast" role="status"></div>
+  </body>
+</html>
