@@ -137,6 +137,7 @@ function calendar() {
   });
   return `<a title="Add to Google Calendar" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Next+Soul+Reward&details=${data.next_reward}+WBT&dates=${date(data.end)}/${date(data.end + 300)}">${time} ↗</a>`;
 }
+let claimed, checkingTotal;
 function render() {
   $("price").textContent = fmt(price, 4);
   const notes = {
@@ -151,19 +152,19 @@ function render() {
           ? "Nothing to claim"
           : "",
     claimed:
-      data?.claimed == null
-        ? data?.pending
+      claimed != null
+        ? "All-time rewards"
+        : checkingTotal
           ? "Checking explorer…"
-          : "See explorer ↗"
-        : "All-time rewards",
+          : `<a href="${$("explorer").href}" target="_blank" rel="noopener">See explorer ↗</a>`,
   };
   $("metrics").innerHTML = order
     .map((k) => {
-      const value = data?.[k];
+      const value = k === "claimed" ? claimed : data?.[k];
       return `<article class="${k}"><div class="label row">${icon(k)}${titles[k]}</div>
  <div class="amount" title="${value ?? "—"} WBT">${fmt(value, value > 0 && value < 1 ? 6 : 2)} <em>WBT</em></div>
  <div class="usd">${value != null && price ? "≈ " + fmt(value * price) + " USDT" : "— USDT"}</div>
- <div class="note row">${k === "claimed" && data && !data.pending && value == null ? `<a href="${$("explorer").href}?tab=events" target="_blank" rel="noopener">See explorer ↗</a>` : data ? notes[k] : ""}</div>
+ <div class="note row">${data || k === "claimed" ? notes[k] : ""}</div>
  ${k === "next_reward" && data?.end ? `<progress id="progress" max="${period}"></progress>` : ""}</article>`;
     })
     .join("");
@@ -252,6 +253,8 @@ async function load(value) {
   historyPanel.open = false;
   historyPanel.hidden = true;
   historyBody.replaceChildren();
+  if (value !== id) claimed = undefined;
+  checkingTotal = true;
   id = value;
   data = null;
   $("name").textContent = "Soul #" + id;
@@ -262,7 +265,12 @@ async function load(value) {
   $("refresh").disabled = true;
   star();
   render();
-  const claimed = api("soul-claimed?soulId=" + id);
+  api("soul-claimed?soulId=" + id).then((r) => {
+    if (run !== request) return;
+    claimed = Number.isFinite(r.claimed) ? r.claimed : undefined;
+    checkingTotal = false;
+    render();
+  });
   api("wbt-price").then((r) => {
     if (run === request) {
       price = r.price;
@@ -279,19 +287,11 @@ async function load(value) {
     data = result;
     historyPanel.hidden = false;
     data.loadedAt = performance.now();
-    data.pending = true;
     save("saved_soul_id", id);
     $("notice").textContent = "";
     $("time").textContent =
       "Updated " + new Date(data.now * 1000).toLocaleTimeString();
     render();
-    claimed.then((r) => {
-      if (run === request) {
-        data.claimed = r.claimed;
-        data.pending = false;
-        render();
-      }
-    });
   } catch {
     if (run === request)
       $("notice").textContent = "Whitechain unavailable. Refresh to retry.";
