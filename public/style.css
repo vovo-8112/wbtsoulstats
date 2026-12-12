@@ -3,17 +3,19 @@
 }
 :root {
   color-scheme: dark;
-  --gold: #ffcf40;
-  --muted: #9ba9bf;
-  --edge: #252e3d;
-  --panel: #121924;
+  --accent: #63b3ed;
+  --selected: #2a4365;
+  --canvas: #101112;
+  --muted: #a0aec0;
+  --edge: #ffffff0f;
+  --panel: #1e1f20;
   font:
     15px -apple-system,
     BlinkMacSystemFont,
     "Segoe UI",
     sans-serif;
-  color: #f5f8ff;
-  background: #090d14;
+  color: #f7fafc;
+  background: var(--canvas);
 }
 body,
 h1,
@@ -36,7 +38,7 @@ a {
 }
 header {
   border-bottom: 1px solid var(--edge);
-  background: #0d121b;
+  background: var(--panel);
 }
 header > .row {
   height: 76px;
@@ -81,7 +83,7 @@ button {
 button:hover,
 a:hover,
 #network:hover {
-  color: var(--gold);
+  color: var(--accent);
 }
 button:hover {
   background: #ffffff09;
@@ -93,7 +95,7 @@ button:disabled {
 #watch,
 form {
   background: var(--panel);
-  border: 1px solid #30394a;
+  border: 1px solid #ffffff29;
   border-radius: 12px;
   padding: 2px 16px;
 }
@@ -110,7 +112,7 @@ footer,
 .quote b,
 a,
 #toast {
-  color: var(--gold);
+  color: var(--accent);
 }
 .quote {
   font-size: 14px;
@@ -134,8 +136,8 @@ h1 {
   color: var(--muted);
 }
 #save[aria-pressed="true"] svg {
-  fill: var(--gold);
-  color: var(--gold);
+  fill: var(--accent);
+  color: var(--accent);
 }
 .tools svg {
   width: 21px;
@@ -157,17 +159,20 @@ input {
   color: white;
 }
 form:focus-within {
-  border-color: var(--gold);
+  border-color: var(--accent);
 }
-form button,
 form button:hover {
-  background: var(--gold);
-  color: #211907;
+  background: #2c5282;
+  color: white;
+}
+form button {
+  background: #2b6cb0;
+  color: white;
   min-height: 36px;
   border-radius: 8px;
 }
 #notice {
-  color: #f8cc89;
+  color: #bee3f8;
 }
 #notice:empty,
 #toast:empty {
@@ -190,7 +195,7 @@ dialog {
 }
 .label {
   font-weight: 500;
-  color: #d7dfef;
+  color: #e2e8f0;
 }
 .label svg {
   color: var(--accent);
@@ -201,7 +206,6 @@ dialog {
   border-radius: 11px;
 }
 article {
-  --accent: var(--gold);
   padding: 18px;
 }
 .amount {
@@ -214,7 +218,7 @@ article {
 em {
   font-style: normal;
   font-size: 0.54em;
-  color: #a6b5cc;
+  color: var(--muted);
   letter-spacing: 0;
 }
 .usd {
@@ -233,8 +237,8 @@ em {
   font-size: inherit;
 }
 .badge {
-  background: #3c321c;
-  color: var(--gold);
+  background: var(--selected);
+  color: var(--accent);
   border-radius: 7px;
   font-weight: 600;
   padding: 5px 10px;
@@ -253,10 +257,10 @@ progress {
   border: 0;
 }
 progress::-webkit-progress-bar {
-  background: #252c3b;
+  background: #ffffff14;
 }
 progress::-webkit-progress-value {
-  background: var(--accent);
+  background: linear-gradient(100deg, #9f91e9, #63b3ed, #0ba1c5);
 }
 .meta {
   margin: 10px 0 22px;
@@ -266,7 +270,7 @@ progress::-webkit-progress-value {
   font-size: 13px;
 }
 #time {
-  border-left: 1px solid #354052;
+  border-left: 1px solid #ffffff29;
   padding-left: 12px;
 }
 h2 {
@@ -276,7 +280,7 @@ h2 {
 #range {
   gap: 2px;
   padding: 3px;
-  background: #090f18;
+  background: var(--canvas);
   border-radius: 10px;
 }
 #range button {
@@ -287,14 +291,14 @@ h2 {
   border-radius: 8px;
 }
 #range [aria-pressed="true"] {
-  background: #3c321c;
-  color: var(--gold);
+  background: var(--selected);
+  color: var(--accent);
 }
 #bars {
   display: flex;
   gap: 1.5%;
   height: 147px;
-  background: repeating-linear-gradient(transparent 0 48px, #293140 48px 49px);
+  background: repeating-linear-gradient(transparent 0 48px, #ffffff0f 48px 49px);
   margin: 38px 0 44px;
 }
 #bars div {
@@ -307,7 +311,7 @@ h2 {
   min-width: 0;
 }
 #bars i {
-  background: linear-gradient(#ffda62, #906212);
+  background: linear-gradient(#90cdf4, #2b6cb0);
   width: 75%;
   max-width: 110px;
   border-radius: 6px 6px 0 0;
@@ -341,7 +345,7 @@ dialog {
   overflow: auto;
 }
 dialog::backdrop {
-  background: #02060bbe;
+  background: #101112cc;
   backdrop-filter: blur(6px);
 }
 #content > .row {
@@ -357,8 +361,8 @@ dialog::backdrop {
   bottom: 25px;
   left: 50%;
   transform: translateX(-50%);
-  background: #342c19;
-  border: 1px solid #806a31;
+  background: var(--panel);
+  border: 1px solid var(--selected);
   padding: 13px 18px;
   border-radius: 12px;
   width: max-content;
@@ -543,7 +547,7 @@ dialog::backdrop {
 }
 #bars div:hover b {
   max-width: none;
-  background: #101923;
+  background: var(--canvas);
   z-index: 1;
 }
 @media (max-width: 760px) {
@@ -582,7 +586,7 @@ dialog::backdrop {
 #history summary:after {
   content: "+";
   margin-left: auto;
-  color: var(--gold);
+  color: var(--accent);
   font-size: 22px;
 }
 #history[open] summary:after {
@@ -599,7 +603,7 @@ dialog::backdrop {
   align-items: center;
 }
 .ranges {
-  background: #090f18;
+  background: var(--canvas);
   padding: 4px;
   border-radius: 12px;
   max-width: 430px;
@@ -609,8 +613,8 @@ dialog::backdrop {
   flex: 1;
 }
 .ranges [aria-pressed="true"] {
-  background: #3c321c;
-  color: var(--gold);
+  background: var(--selected);
+  color: var(--accent);
 }
 .axis strong {
   font-size: 15px;
@@ -618,15 +622,15 @@ dialog::backdrop {
   letter-spacing: 0;
 }
 .trend {
-  --line: var(--gold);
+  --line: var(--accent);
   padding: 16px 0;
   border-bottom: 1px solid var(--edge);
 }
 .trend:nth-child(3) {
-  --line: #e5eaf3;
+  --line: #b2e5fa;
 }
 .trend:nth-child(4) {
-  --line: #ffab65;
+  --line: #b794f4;
 }
 .trend b {
   color: var(--line);
@@ -638,7 +642,7 @@ dialog::backdrop {
   cursor: crosshair;
   touch-action: pan-y;
   margin: 10px 0;
-  background: repeating-linear-gradient(transparent 0 29px, #273141 29px 30px);
+  background: repeating-linear-gradient(transparent 0 29px, #ffffff0f 29px 30px);
 }
 .trace svg {
   display: block;
@@ -653,21 +657,21 @@ dialog::backdrop {
   left: var(--cursor);
   top: 0;
   bottom: 0;
-  border-left: 1px dashed #c2d6e4aa;
+  border-left: 1px dashed #ffffff80;
 }
 #plots input {
   display: block;
   width: 100%;
   margin: 8px 0;
   height: 34px;
-  accent-color: var(--gold);
+  accent-color: var(--accent);
   cursor: ew-resize;
 }
 #plots input:focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--accent);
 }
 #retry {
-  color: var(--gold);
+  color: var(--accent);
 }
 @media (max-width: 600px) {
   #history summary {
@@ -700,13 +704,13 @@ dialog::backdrop {
   min-height: 36px;
   padding: 6px 13px;
   background: var(--panel);
-  color: #c2d0e5;
+  color: #e2e8f0;
   border: 1px solid var(--edge);
   overflow-wrap: anywhere;
 }
 #saved-souls button:hover,
 #saved-souls [aria-current="true"] {
-  border-color: #957529;
-  color: var(--gold);
-  background: #352c19;
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--selected);
 }
