@@ -79,7 +79,7 @@ export async function showHistory(box, soul, signal) {
       : null;
   box.innerHTML = `<div class="ranges">${[7, 30, 90, 365, 0].map((days, i) => `<button data-days="${days}">${["7D", "1M", "3M", "1Y", "ALL"][i]}</button>`).join("")}</div>
  <div id="plots"></div>
- <small>Daily closes in UTC · WhiteBIT prices${prices?.length ? " through " + date(prices.at(-1)[0][0]) : " unavailable"}. ${holds ? "Whitechain Explorer balances are rounded. Hold value is an estimate." : "No verified hold history available."} Drag across a chart to inspect a day.</small>
+ <small>Daily closes in UTC · WhiteBIT prices${prices?.length ? " through " + date(prices.at(-1)[0]) : " unavailable"}. ${holds ? "Whitechain Explorer balances are rounded. Hold value is an estimate." : "No verified hold history available."} Drag across a chart to inspect a day.</small>
  <button id="retry">Reload history</button>`;
   const plots = box.querySelector("#plots");
   function select(days) {
