@@ -196,12 +196,41 @@ function star() {
     ? "Remove from watchlist"
     : "Add to watchlist";
 }
+let historyRequest;
+const historyPanel = $("history"),
+  historyBody = $("history-body");
+async function openHistory() {
+  historyRequest?.abort();
+  if (!historyPanel.open || !data) return;
+  historyRequest = new AbortController();
+  const signal = historyRequest.signal;
+  historyBody.setAttribute("aria-busy", "true");
+  historyBody.textContent = "Loading Whitechain events and WhiteBIT prices…";
+  try {
+    const { showHistory } = await import("./history.js");
+    if (!signal.aborted) await showHistory(historyBody, data, signal);
+  } catch {
+    if (!signal.aborted)
+      historyBody.innerHTML =
+        'History unavailable. <button id="retry">Try again</button>';
+  } finally {
+    if (!signal.aborted) historyBody.setAttribute("aria-busy", "false");
+  }
+}
+historyPanel.ontoggle = openHistory;
+historyBody.onclick = (e) => {
+  if (e.target.id === "retry") openHistory();
+};
 async function load(value) {
   if (!valid(value)) {
     toast("Enter a positive numeric Soul ID");
     return;
   }
   const run = ++request;
+  historyRequest?.abort();
+  historyPanel.open = false;
+  historyPanel.hidden = true;
+  historyBody.replaceChildren();
   id = value;
   data = null;
   $("name").textContent = "Soul #" + id;
@@ -227,6 +256,7 @@ async function load(value) {
       return;
     }
     data = result;
+    historyPanel.hidden = false;
     data.loadedAt = performance.now();
     data.pending = true;
     save("saved_soul_id", id);
