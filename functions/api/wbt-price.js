@@ -12,9 +12,9 @@ export async function onRequestGet() {
     }
 
     return Response.json({ price }, {
-      headers: { 'Cache-Control': 'public, max-age=30, s-maxage=30' },
+      headers: { 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=30, s-maxage=30' },
     });
   } catch {
-    return Response.json({ error: 'WBT/USDT unavailable' }, { status: 502 });
+    return Response.json({ error: 'WBT/USDT unavailable' }, { status: 502, headers: { 'Access-Control-Allow-Origin': '*' } });
   }
 }

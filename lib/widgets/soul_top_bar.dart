@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 
@@ -8,9 +7,10 @@ import 'soul_stats_dialog.dart';
 import '../theme/app_colors.dart';
 
 class SoulTopBar extends StatefulWidget {
-  const SoulTopBar({super.key, this.soulId});
+  const SoulTopBar({super.key, this.soulId, this.onPriceLoaded});
 
   final String? soulId;
+  final ValueChanged<double>? onPriceLoaded;
 
   @override
   State<SoulTopBar> createState() => _SoulTopBarState();
@@ -20,13 +20,14 @@ class _SoulTopBarState extends State<SoulTopBar> {
   late final Future<double?> _price = _fetchPrice();
 
   Future<double?> _fetchPrice() async {
-    final uri = kIsWeb
-        ? Uri.base.resolve('/api/wbt-price')
-        : Uri.https('wbtsoulstats.pages.dev', '/api/wbt-price');
+    final uri = Uri.https('wbtsoulstats.pages.dev', '/api/wbt-price');
     final response = await http.get(uri).timeout(const Duration(seconds: 8));
     if (response.statusCode != 200) return null;
     final data = jsonDecode(response.body) as Map<String, dynamic>;
-    return (data['price'] as num?)?.toDouble();
+    final price = (data['price'] as num?)?.toDouble();
+    if (price == null || !price.isFinite || price <= 0) return null;
+    if (mounted) widget.onPriceLoaded?.call(price);
+    return price;
   }
 
   @override

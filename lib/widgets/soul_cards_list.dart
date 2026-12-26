@@ -14,6 +14,7 @@ class SoulCardsList extends StatelessWidget {
   ];
 
   final Map<String, dynamic> soulData;
+  final double? wbtPrice;
   final Map<String, String>? futureRewards;
   final Duration? timeLeft;
   final List<String>? tileOrder;
@@ -21,6 +22,7 @@ class SoulCardsList extends StatelessWidget {
   const SoulCardsList({
     super.key,
     required this.soulData,
+    this.wbtPrice,
     this.futureRewards,
     this.timeLeft,
     this.tileOrder,
@@ -51,7 +53,7 @@ class SoulCardsList extends StatelessWidget {
             title: 'Current Hold',
             badgeLabel: 'LIVE',
             badgeColor: AppColors.success,
-            content: _AnimatedAmountText(amount: holdAmount),
+            content: _MetricBlock(amount: holdAmount, wbtPrice: wbtPrice),
             trailing: _InfoChip(
               label: '${Formatters.formatPercent(rewardPercent)}%',
               color: AppColors.success,
@@ -63,7 +65,7 @@ class SoulCardsList extends StatelessWidget {
             badgeColor: AppColors.info,
             footer:
                 'Next reward date: ${UrlUtils.formatDate(soulData['nextRewardStartAt'])}',
-            content: _AnimatedAmountText(amount: nextReward),
+            content: _MetricBlock(amount: nextReward, wbtPrice: wbtPrice),
             trailing: _InfoChip(
               label: UrlUtils.formatDuration(timeLeft),
               color: AppColors.info,
@@ -75,7 +77,7 @@ class SoulCardsList extends StatelessWidget {
             badgeColor: rewardAvailable > 0
                 ? AppColors.secondary
                 : AppColors.textMuted,
-            content: _AnimatedAmountText(amount: rewardAvailable),
+            content: _MetricBlock(amount: rewardAvailable, wbtPrice: wbtPrice),
           ),
           'claimed': SoulCard(
             title: 'Claimed',
@@ -85,7 +87,7 @@ class SoulCardsList extends StatelessWidget {
                 : AppColors.primary,
             content: claimed == null
                 ? const Text('Claimed total unavailable')
-                : _AnimatedAmountText(amount: claimed),
+                : _MetricBlock(amount: claimed, wbtPrice: wbtPrice),
           ),
         };
 
@@ -118,6 +120,33 @@ class SoulCardsList extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+class _MetricBlock extends StatelessWidget {
+  const _MetricBlock({required this.amount, this.wbtPrice});
+
+  final double amount;
+  final double? wbtPrice;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _AnimatedAmountText(amount: amount),
+        if (wbtPrice != null)
+          Text(
+            '≈ ${(amount * wbtPrice!).toStringAsFixed(2)} USDT',
+            style: const TextStyle(
+              fontSize: 11,
+              color: AppColors.textMuted,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
+      ],
     );
   }
 }
